@@ -3097,7 +3097,8 @@ wpa_driver_nl80211_finish_drv_init(struct wpa_driver_nl80211_data *drv,
 	if (drv->hostapd || bss->static_ap)
 		nlmode = NL80211_IFTYPE_AP;
 	else if (bss->if_dynamic ||
-		 nl80211_get_ifmode(bss) == NL80211_IFTYPE_MESH_POINT)
+		 nl80211_get_ifmode(bss) == NL80211_IFTYPE_MESH_POINT ||
+		 nl80211_get_ifmode(bss) == NL80211_IFTYPE_P2P_DEVICE)
 		nlmode = nl80211_get_ifmode(bss);
 	else
 		nlmode = NL80211_IFTYPE_STATION;
